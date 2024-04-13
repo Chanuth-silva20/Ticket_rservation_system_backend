@@ -34,28 +34,22 @@ namespace TicketReservationManager.Services
         {
             if (bookingSeatCount <= 0 || bookingSeatCount > MaxBookingSeatCount)
             {
-                return false; 
+                return false;
             }
 
             var trainSchedule = await _trainScheduleManagerCollection.Find(ts => ts.Id == trainScheduleId).FirstOrDefaultAsync();
             if (trainSchedule != null && trainSchedule.AvaliableSeats >= bookingSeatCount)
             {
-                return true; 
+                return true;
             }
             return false;
         }
 
-        // create new Reservations
-        public async Task<bool> CreateTrainReservationAsync(ReservationsModel reservation)
+        public async Task CreateTrainReservationAsync(ReservationsModel reservation)
         {
             _loggerInfo.LogInformation("ReservationService using CreateTrainReservationAsync()");
-            if (await CheckSeatAvailabilityAsync(reservation.TrainScheduleId, reservation.BookingSeatCount))
-            {
-                await _reservationManagerCollection.InsertOneAsync(reservation);
-                await UpdateAvailableSeatsAsync(reservation.TrainScheduleId, reservation.BookingSeatCount);
-                return true; // Reservation successful
-            }
-            return false; 
+            await _reservationManagerCollection.InsertOneAsync(reservation);
+
         }
 
         // Update available seats count after a successful reservation

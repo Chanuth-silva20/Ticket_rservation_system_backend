@@ -16,5 +16,6 @@ namespace TicketReservationManager.Models
         public DateTime? ArrivalTime { get; set; }
         public string? ScheduleDate { get; set; }
         public int? AvaliableSeats { get; set; } 
+        public double? Price { get; set; } 
     }
 }

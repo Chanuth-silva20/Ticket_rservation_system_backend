@@ -13,9 +13,8 @@ namespace TicketReservationManager.Models
         public string TrainId { get; set; } = null!;
         public string TrainScheduleId { get; set; } = null!;
         public double Price { get; set; } 
-        public DateTime ReservationDate { get; set; }
+        public string? ReservationDate { get; set; }
         public bool Status { get; set; }
-        public string Email { get; set; } = null!;
         public int BookingSeatCount { get; set; } 
     }
 }

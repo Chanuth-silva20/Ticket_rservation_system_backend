@@ -52,14 +52,14 @@ namespace TicketReservationManager.Controllers
         [HttpPost]
         public async Task<IActionResult> Post(ReservationsModel createReservations)
         {
-            
-            _loggerInfo.LogInformation("CheckTrainReservationsAsync => Count()");
-            int count = await _reservationService.CheckTrainReservationsAsync(createReservations.UserId);
 
-            if (count >= 4)
-            {
-                return BadRequest("Maximum 4 reservations allowed your acount.");
-            }
+            //_loggerInfo.LogInformation("CheckTrainReservationsAsync => Count()");
+            // int count = await _reservationService.CheckTrainReservationsAsync(createReservations.UserId);
+
+            // if (count >= 4)
+            // {
+            //     return BadRequest("Maximum 4 reservations allowed your acount.");
+            // }
 
             // if (createReservations.ReservationDate < DateTime.Now.AddDays(1) || createReservations.ReservationDate > DateTime.Now.AddDays(30))
             // {
@@ -84,13 +84,6 @@ namespace TicketReservationManager.Controllers
                 return NotFound();
             }
 
-            var daysUntilReservation = (TrainSchedule.ReservationDate - DateTime.Now).Days;
-
-            if (daysUntilReservation >= 5)
-            {
-                return BadRequest("Reservation cannot be updated less than 5 days before the reservation date.");
-            }
-
             updatedReservation.Id = TrainSchedule.Id;
 
             await _reservationService.UpdateTrainReservationAsync(id, updatedReservation);
@@ -108,13 +101,6 @@ namespace TicketReservationManager.Controllers
             if (TrainSchedule is null)
             {
                 return NotFound();
-            }
-
-            var daysUntilReservation = (TrainSchedule.ReservationDate - DateTime.Now).Days;
-
-            if (daysUntilReservation >= 5)
-            {
-                return BadRequest("Reservation cannot be canceled less than 5 days before the reservation date.");
             }
 
             await _reservationService.DeleteTrainReservationAsync(id);
