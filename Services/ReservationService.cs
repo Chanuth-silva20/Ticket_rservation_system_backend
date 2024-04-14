@@ -56,7 +56,7 @@ namespace TicketReservationManager.Services
         private async Task UpdateAvailableSeatsAsync(string trainScheduleId, int bookedSeatCount)
         {
             var filter = Builders<TrainSchedulesModel>.Filter.Eq(ts => ts.Id, trainScheduleId);
-            var update = Builders<TrainSchedulesModel>.Update.Inc(ts => ts.AvaliableSeats, -bookedSeatCount);
+            var update = Builders<TrainSchedulesModel>.Update.Inc(ts => ts.AvaliableSeats, - bookedSeatCount);
             await _trainScheduleManagerCollection.UpdateOneAsync(filter, update);
         }
 
